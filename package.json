@@ -1,0 +1,41 @@
+{
+  "name": "@nexional/sdk",
+  "version": "0.1.0",
+  "description": "SDK oficial de TypeScript y JavaScript para la API de Nexional: contactos, Bandeja, reservas, CRM, presupuestos, marketing, flujos y webhooks.",
+  "license": "MIT",
+  "author": "Nexional <hola@nexional.com>",
+  "homepage": "https://github.com/nexional-dev/nexional-node#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/nexional-dev/nexional-node.git" },
+  "bugs": { "url": "https://github.com/nexional-dev/nexional-node/issues" },
+  "keywords": ["nexional", "api", "sdk", "whatsapp", "crm", "reservas", "webhooks", "mcp"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "sync-spec": "node scripts/sync-spec.mjs",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run generate && npm run typecheck && npm test && npm run build && node scripts/smoke.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": { "access": "public", "provenance": true }
+}
