@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-- Primera versión: las 51 operaciones de la API REST v1, con tipos generados desde el OpenAPI.
-- Reintentos con `Retry-After`, `Idempotency-Key` automática en las altas y paginación con `for await`.
-- Errores tipados por código HTTP con `code`, `fields` y `requestId`.
-- `verifyWebhook` (HMAC-SHA256 con Web Crypto) y tipos de los 14 eventos.
+- First release: all 51 operations of REST API v1, with types generated from the OpenAPI spec.
+- Retries that honour `Retry-After`, automatic `Idempotency-Key` on creates, and pagination with `for await`.
+- Typed errors per HTTP status with `code`, `fields` and `requestId`.
+- `verifyWebhook` (HMAC-SHA256 via Web Crypto) and types for the 14 webhook events.
