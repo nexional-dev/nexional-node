@@ -350,6 +350,232 @@ export interface MarketingPostFailedEvent {
 }
 
 /**
+ * Presupuesto calculado
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface QuoteReadyEvent {
+  id: string;
+  type: "quote.ready";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    quote?: {
+      reference?: string | null;
+      status?: string | null;
+      template_title?: string | null;
+      currency?: string | null;
+      customer_name?: string | null;
+      customer_email?: string | null;
+      customer_phone?: string | null;
+      id?: string;
+      /**
+       * Importe decimal.
+       */
+      total?: number | string | null;
+      created_at?: string | null;
+      expires_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Oportunidad creada
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface CrmOpportunityCreatedEvent {
+  id: string;
+  type: "crm.opportunity.created";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    opportunity?: {
+      title?: string | null;
+      stage_name?: string | null;
+      previous_stage_name?: string | null;
+      currency?: string | null;
+      lost_reason?: string | null;
+      source?: string | null;
+      id?: string;
+      status?: "open" | "won" | "lost" | null;
+      pipeline_id?: string | null;
+      stage_id?: string | null;
+      previous_stage_id?: string | null;
+      contact_id?: string | null;
+      owner_member_id?: string | null;
+      /**
+       * Importe decimal.
+       */
+      value?: number | string | null;
+      expected_close_date?: string | null;
+      closed_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Oportunidad cambiada de etapa
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface CrmOpportunityStageChangedEvent {
+  id: string;
+  type: "crm.opportunity.stage_changed";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    opportunity?: {
+      title?: string | null;
+      stage_name?: string | null;
+      previous_stage_name?: string | null;
+      currency?: string | null;
+      lost_reason?: string | null;
+      source?: string | null;
+      id?: string;
+      status?: "open" | "won" | "lost" | null;
+      pipeline_id?: string | null;
+      stage_id?: string | null;
+      previous_stage_id?: string | null;
+      contact_id?: string | null;
+      owner_member_id?: string | null;
+      /**
+       * Importe decimal.
+       */
+      value?: number | string | null;
+      expected_close_date?: string | null;
+      closed_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Oportunidad ganada
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface CrmOpportunityWonEvent {
+  id: string;
+  type: "crm.opportunity.won";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    opportunity?: {
+      title?: string | null;
+      stage_name?: string | null;
+      previous_stage_name?: string | null;
+      currency?: string | null;
+      lost_reason?: string | null;
+      source?: string | null;
+      id?: string;
+      status?: "open" | "won" | "lost" | null;
+      pipeline_id?: string | null;
+      stage_id?: string | null;
+      previous_stage_id?: string | null;
+      contact_id?: string | null;
+      owner_member_id?: string | null;
+      /**
+       * Importe decimal.
+       */
+      value?: number | string | null;
+      expected_close_date?: string | null;
+      closed_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Oportunidad perdida
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface CrmOpportunityLostEvent {
+  id: string;
+  type: "crm.opportunity.lost";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    opportunity?: {
+      title?: string | null;
+      stage_name?: string | null;
+      previous_stage_name?: string | null;
+      currency?: string | null;
+      lost_reason?: string | null;
+      source?: string | null;
+      id?: string;
+      status?: "open" | "won" | "lost" | null;
+      pipeline_id?: string | null;
+      stage_id?: string | null;
+      previous_stage_id?: string | null;
+      contact_id?: string | null;
+      owner_member_id?: string | null;
+      /**
+       * Importe decimal.
+       */
+      value?: number | string | null;
+      expected_close_date?: string | null;
+      closed_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Ejecución de flujo completada
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface WorkflowRunSucceededEvent {
+  id: string;
+  type: "workflow.run.succeeded";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    run?: {
+      workflow_name?: string | null;
+      trigger_event?: string | null;
+      error_code?: string | null;
+      id?: string;
+      workflow_id?: string | null;
+      status?: "succeeded" | "partial" | "failed" | null;
+      version_number?: number | null;
+      steps_total?: number | null;
+      steps_succeeded?: number | null;
+      steps_failed?: number | null;
+      started_at?: string | null;
+      finished_at?: string | null;
+    };
+  };
+}
+
+/**
+ * Ejecución de flujo con errores
+ *
+ * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
+ */
+export interface WorkflowRunFailedEvent {
+  id: string;
+  type: "workflow.run.failed";
+  created_at: string;
+  api_version: "v1";
+  data: {
+    run?: {
+      workflow_name?: string | null;
+      trigger_event?: string | null;
+      error_code?: string | null;
+      id?: string;
+      workflow_id?: string | null;
+      status?: "succeeded" | "partial" | "failed" | null;
+      version_number?: number | null;
+      steps_total?: number | null;
+      steps_succeeded?: number | null;
+      steps_failed?: number | null;
+      started_at?: string | null;
+      finished_at?: string | null;
+    };
+  };
+}
+
+/**
  * Evento de prueba enviado desde el Panel
  *
  * Nexional envía un `POST` JSON a la URL HTTPS del destino. Responde con cualquier 2xx en menos de 10 s; cualquier otra respuesta o un error de red se reintenta tras 1 min, 5 min, 30 min, 2 h, 5 h, 10 h, 14 h y 20 h (9 intentos en unas 51 h). Un 410 o 50 fallos seguidos desactivan el destino. `data` contiene una lista cerrada de campos por evento; ignora los campos que no conozcas.
@@ -379,6 +605,13 @@ export type WebhookEvent =
   | LeadQualifiedEvent
   | MarketingPostPublishedEvent
   | MarketingPostFailedEvent
+  | QuoteReadyEvent
+  | CrmOpportunityCreatedEvent
+  | CrmOpportunityStageChangedEvent
+  | CrmOpportunityWonEvent
+  | CrmOpportunityLostEvent
+  | WorkflowRunSucceededEvent
+  | WorkflowRunFailedEvent
   | WebhookTestEvent;
 
 /** Tipos de evento conocidos por esta versión del SDK. */
@@ -396,6 +629,13 @@ export const WEBHOOK_EVENT_TYPES = [
   "lead.qualified",
   "marketing.post.published",
   "marketing.post.failed",
+  "quote.ready",
+  "crm.opportunity.created",
+  "crm.opportunity.stage_changed",
+  "crm.opportunity.won",
+  "crm.opportunity.lost",
+  "workflow.run.succeeded",
+  "workflow.run.failed",
   "webhook.test",
 ] as const;
 
