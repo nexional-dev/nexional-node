@@ -206,6 +206,28 @@ export interface ListReservationServicesParams {
   include_inactive?: boolean;
 }
 
+export interface ListSupplierInvoicesParams {
+  /**
+   * Tamaño de página (1–100).
+   */
+  limit?: number;
+  offset?: number;
+  query?: string | null;
+  review_required?: boolean | null;
+  /**
+   * Estado de registro, p. ej. pending o applied.
+   */
+  status?: string | null;
+  /**
+   * Fecha de factura desde (incluida).
+   */
+  date_from?: string | null;
+  /**
+   * Fecha de factura hasta (incluida).
+   */
+  date_to?: string | null;
+}
+
 export interface ListWorkflowRunsParams {
   /**
    * queued | running | succeeded | failed | cancelled ...
@@ -252,6 +274,19 @@ export abstract class GeneratedClient {
   }
 
   /**
+   * Añadir un documento de texto
+   *
+   * Scopes: `kb:write`.
+   *
+   * Envía una `Idempotency-Key` automática (o la tuya en `options.idempotencyKey`): reintentar es seguro.
+   *
+   * `POST /kb/documents`
+   */
+  addKnowledgeText(body: T.KBTextDraft, options?: RequestOptions): Promise<T.KBDocumentCreated> {
+    return this.requester.request<T.KBDocumentCreated>("POST", `/kb/documents`, { query: undefined, body: body, idempotent: true }, options);
+  }
+
+  /**
    * Asignar una conversación
    *
    * Scopes: `inbox:write`.
@@ -286,6 +321,19 @@ export abstract class GeneratedClient {
    */
   changeContactTags(contactId: string, body: T.TagsChangeIn, options?: RequestOptions): Promise<T.ContactOut> {
     return this.requester.request<T.ContactOut>("POST", `/contacts/${encodeURIComponent(contactId)}/tags`, { query: undefined, body: body, idempotent: true }, options);
+  }
+
+  /**
+   * Comentar una incidencia
+   *
+   * Scopes: `incidents:write`.
+   *
+   * Envía una `Idempotency-Key` automática (o la tuya en `options.idempotencyKey`): reintentar es seguro.
+   *
+   * `POST /incidents/{incident_id}/comments`
+   */
+  commentIncident(incidentId: string, body: T.IncidentCommentIn, options?: RequestOptions): Promise<T.IncidentDetail> {
+    return this.requester.request<T.IncidentDetail>("POST", `/incidents/${encodeURIComponent(incidentId)}/comments`, { query: undefined, body: body, idempotent: true }, options);
   }
 
   /**
@@ -531,6 +579,17 @@ export abstract class GeneratedClient {
   }
 
   /**
+   * Leads de un contacto (uno por conversación)
+   *
+   * Scopes: `leads:read`.
+   *
+   * `GET /contacts/{contact_id}/leads`
+   */
+  listContactLeads(contactId: string, options?: RequestOptions): Promise<T.ContactLeads> {
+    return this.requester.request<T.ContactLeads>("GET", `/contacts/${encodeURIComponent(contactId)}/leads`, { query: undefined, body: undefined, idempotent: false }, options);
+  }
+
+  /**
    * Listar contactos
    *
    * Scopes: `contacts:read`.
@@ -745,6 +804,23 @@ export abstract class GeneratedClient {
   }
 
   /**
+   * Facturas de proveedor (sin archivo ni NIF completo, #773)
+   *
+   * Scopes: `invoices:read`.
+   *
+   * Devuelve la primera página; recorre todas con `for await (const item of ...)`.
+   *
+   * `GET /supplier-invoices`
+   */
+  listSupplierInvoices(params?: ListSupplierInvoicesParams, options?: RequestOptions): PagePromise<T.QueryPageSupplierInvoice, T.SupplierInvoice> {
+    return new PagePromise<T.QueryPageSupplierInvoice, T.SupplierInvoice>(
+      (q) => this.requester.request<T.QueryPageSupplierInvoice>("GET", `/supplier-invoices`, { query: q, body: undefined, idempotent: false }, options),
+      { ...params },
+      { itemsKey: "items", nextKey: "next_offset", param: "offset" },
+    );
+  }
+
+  /**
    * Ejecuciones de un flujo
    *
    * Scopes: `integrations:read`.
@@ -787,6 +863,19 @@ export abstract class GeneratedClient {
    */
   moveOpportunity(opportunityId: string, body: T.OpportunityMove, options?: RequestOptions): Promise<T.OpportunityOut> {
     return this.requester.request<T.OpportunityOut>("POST", `/crm/opportunities/${encodeURIComponent(opportunityId)}/move`, { query: undefined, body: body, idempotent: false }, options);
+  }
+
+  /**
+   * Abrir una incidencia
+   *
+   * Scopes: `incidents:write`.
+   *
+   * Envía una `Idempotency-Key` automática (o la tuya en `options.idempotencyKey`): reintentar es seguro.
+   *
+   * `POST /incidents`
+   */
+  openIncident(body: T.IncidentDraft, options?: RequestOptions): Promise<T.IncidentDetail> {
+    return this.requester.request<T.IncidentDetail>("POST", `/incidents`, { query: undefined, body: body, idempotent: true }, options);
   }
 
   /**
@@ -865,6 +954,32 @@ export abstract class GeneratedClient {
    */
   setConversationStatus(conversationId: string, body: T.ConversationStatusIn, options?: RequestOptions): Promise<T.ConversationStateOut> {
     return this.requester.request<T.ConversationStateOut>("POST", `/conversations/${encodeURIComponent(conversationId)}/status`, { query: undefined, body: body, idempotent: true }, options);
+  }
+
+  /**
+   * Cambiar el estado de una incidencia
+   *
+   * Scopes: `incidents:write`.
+   *
+   * Envía una `Idempotency-Key` automática (o la tuya en `options.idempotencyKey`): reintentar es seguro.
+   *
+   * `POST /incidents/{incident_id}/status`
+   */
+  setIncidentStatus(incidentId: string, body: T.IncidentStatusIn, options?: RequestOptions): Promise<T.IncidentDetail> {
+    return this.requester.request<T.IncidentDetail>("POST", `/incidents/${encodeURIComponent(incidentId)}/status`, { query: undefined, body: body, idempotent: true }, options);
+  }
+
+  /**
+   * Cambiar el estado de un lead
+   *
+   * Scopes: `leads:write`.
+   *
+   * Envía una `Idempotency-Key` automática (o la tuya en `options.idempotencyKey`): reintentar es seguro.
+   *
+   * `POST /leads/{lead_id}/status`
+   */
+  setLeadStatus(leadId: string, body: T.LeadStatusIn, options?: RequestOptions): Promise<T.LeadStatusOut> {
+    return this.requester.request<T.LeadStatusOut>("POST", `/leads/${encodeURIComponent(leadId)}/status`, { query: undefined, body: body, idempotent: true }, options);
   }
 
   /**

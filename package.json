@@ -1,6 +1,6 @@
 {
   "name": "@nexional/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official TypeScript and JavaScript SDK for the Nexional API: contacts, inbox, bookings, CRM, quotes, marketing, workflows and webhooks.",
   "license": "MIT",
   "author": "Nexional <hola@nexional.com>",

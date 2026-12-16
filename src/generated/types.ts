@@ -78,6 +78,27 @@ export interface ContactCreate {
   notes?: string | null;
 }
 
+export interface ContactLead {
+  /**
+   * lead_id para lead_qualifier.set_status.
+   */
+  id: string;
+  conversation_id: string;
+  status: "open" | "qualified" | "closed";
+  temperature: string;
+  score: number;
+  urgency: string;
+  updated_at: string | null;
+}
+
+export interface ContactLeads {
+  contact_id: string;
+  /**
+   * Un lead por conversación, del más reciente al más antiguo.
+   */
+  items: ContactLead[];
+}
+
 export interface ContactOut {
   id: string;
   name: string | null;
@@ -264,6 +285,10 @@ export interface Incident {
   created_at: string;
 }
 
+export interface IncidentCommentIn {
+  text: string;
+}
+
 export interface IncidentDetail {
   id: string;
   title: string;
@@ -279,6 +304,50 @@ export interface IncidentDetail {
   closed_at: string | null;
 }
 
+export interface IncidentDraft {
+  /**
+   * Qué le pasa al cliente. Es el texto principal de la incidencia.
+   */
+  description: string;
+  priority?: "normal" | "alta" | "urgente";
+  /**
+   * Tipo de incidencia; se usa como título si se indica.
+   */
+  category?: string | null;
+  /**
+   * Datos de contexto (pedido, cliente, canal...). Sin contraseñas ni datos de pago.
+   */
+  context?: string | null;
+}
+
+export interface IncidentStatusIn {
+  status: "open" | "in_progress" | "resolved" | "closed";
+  priority?: "normal" | "alta" | "urgente" | null;
+}
+
+export interface KBDocumentCreated {
+  id: string;
+  title: string;
+  kind: string;
+  status: string;
+  created_at?: string | null;
+}
+
+export interface KBTextDraft {
+  /**
+   * Información confirmada de tu negocio (precios, horarios, políticas...). El Bot la usará al responder.
+   */
+  text: string;
+  /**
+   * Si se omite, se genera a partir del texto.
+   */
+  title?: string;
+  /**
+   * Limita el documento a estos tipos de canal (p. ej. whatsapp, webchat). Vacío: todos.
+   */
+  channel_types?: string[];
+}
+
 export interface LeadOut {
   /**
    * hot | warm | cold
@@ -287,6 +356,17 @@ export interface LeadOut {
   score: number | null;
   scored_at: string | null;
   origin: string | null;
+}
+
+export interface LeadStatusIn {
+  status: "open" | "qualified" | "closed";
+}
+
+export interface LeadStatusOut {
+  id: string;
+  contact_id: string | null;
+  conversation_id: string;
+  status: string;
 }
 
 export interface MessageOut {
@@ -527,6 +607,11 @@ export interface QueryPageIncident {
 
 export interface QueryPageQualifiedContact {
   items: QualifiedContact[];
+  next_offset: number | null;
+}
+
+export interface QueryPageSupplierInvoice {
+  items: SupplierInvoice[];
   next_offset: number | null;
 }
 
@@ -806,6 +891,24 @@ export interface StatsResult {
   start?: string | null;
   end?: string | null;
   metrics?: Metric[] | null;
+}
+
+export interface SupplierInvoice {
+  id: string;
+  supplier_name: string | null;
+  /**
+   * Solo los cuatro últimos caracteres del NIF.
+   */
+  supplier_tax_id_masked: string | null;
+  document_number: string | null;
+  document_date: string | null;
+  due_date: string | null;
+  currency: string;
+  subtotal_amount: string | null;
+  tax_amount: string | null;
+  total_amount: string | null;
+  status: string;
+  review_required: boolean;
 }
 
 export interface TagsChangeIn {
