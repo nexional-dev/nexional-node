@@ -22,7 +22,18 @@ export interface GetModuleStatsParams {
    * Clave del bloque. Omite para listar los disponibles.
    */
   module?: string | null;
+  /**
+   * Últimos días hasta hoy. Se ignora si hay fechas.
+   */
   days?: 7 | 14 | 30 | 90;
+  /**
+   * Primer día (AAAA-MM-DD), junto con date_to.
+   */
+  date_from?: string | null;
+  /**
+   * Último día incluido (AAAA-MM-DD). Máximo un año.
+   */
+  date_to?: string | null;
 }
 
 export interface GetPipelineSummaryParams {
