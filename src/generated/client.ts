@@ -73,15 +73,15 @@ export interface ListContactsParams {
   cursor?: string | null;
   search?: string | null;
   /**
-   * Etiqueta exacta (#770).
+   * Etiqueta exacta.
    */
   tag?: string | null;
   /**
-   * Estado del contacto (#770).
+   * Estado del contacto.
    */
   status?: string | null;
   /**
-   * Interés de lead (#770).
+   * Interés de lead.
    */
   lead_temperature?: string | null;
 }
@@ -191,11 +191,11 @@ export interface ListReservationsParams {
   status?: string | null;
   contact_id?: string | null;
   /**
-   * #770
+   * Solo reservas de este servicio.
    */
   service_id?: string | null;
   /**
-   * #770: asignada a este recurso o pedida con él.
+   * Asignada a este recurso o pedida con él.
    */
   resource_id?: string | null;
   /**
@@ -562,7 +562,7 @@ export abstract class GeneratedClient {
   }
 
   /**
-   * Personas que pueden recibir conversaciones (#772)
+   * Personas que pueden recibir conversaciones
    *
    * Scopes: `inbox:read`.
    *
@@ -815,7 +815,7 @@ export abstract class GeneratedClient {
   }
 
   /**
-   * Facturas de proveedor (sin archivo ni NIF completo, #773)
+   * Facturas de proveedor (sin archivo ni NIF completo)
    *
    * Scopes: `invoices:read`.
    *
